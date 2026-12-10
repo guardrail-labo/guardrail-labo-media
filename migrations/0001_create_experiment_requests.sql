@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS experiment_requests (
+  id INTEGER PRIMARY KEY,
+  question TEXT NOT NULL CHECK(length(question) BETWEEN 10 AND 1000),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

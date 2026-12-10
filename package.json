@@ -1,0 +1,20 @@
+{
+  "name": "guardrail-labo-media",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist --compatibility-date=2026-12-01 --d1=REQUESTS_DB=00000000-0000-0000-0000-000000000001",
+    "db:local": "wrangler d1 migrations apply experiment_requests --local --config wrangler.local.jsonc"
+  },
+  "dependencies": {
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

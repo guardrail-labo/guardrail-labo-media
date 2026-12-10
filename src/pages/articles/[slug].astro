@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const date = data.date.toISOString().slice(0, 10);
+---
+<Base title={`${data.title} | GUARDRAIL LABO MEDIA`} description={data.summary}>
+  <article class="article-page wrap">
+    <a class="back-link" href="/#articles">← 記事一覧</a>
+    <header class="article-header">
+      <div class="story-meta">
+        <span>{data.topic}</span>
+        <span class="reading-time">{data.minutes}分で読める</span>
+        <time datetime={date}>{date.replaceAll('-', '.')}</time>
+      </div>
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </header>
+    <img class="article-hero" src={data.image} alt={data.imageAlt} width="720" height="480" />
+    <div class="prose">
+      <Content />
+      <aside class="source">
+        <p class="eyebrow">SOURCE</p>
+        <h2>実験の原典</h2>
+        <a href={data.report}>Guardrail Lab 技術レポート <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </article>
+</Base>

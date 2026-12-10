@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-panel">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span></span> GUARDRAIL LABO MEDIA</p>
+        <h1 id="hero-title">AI、ためして<br class="hero-break" />みた<span>。</span></h1>
+        <p class="hero-description">AIって、仕事でどこまで頼れる？<br />実験してわかった意外なことを、3〜5分で。</p>
+        <a class="hero-link" href="#articles">実験をのぞく <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-image" src="/images/hero.webp" alt="" fetchpriority="high" />
+    </div>
+  </section>
+  <section id="articles" class="wrap articles-section" aria-labelledby="articles-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ARTICLES</p>
+        <h2 id="articles-title">新着記事</h2>
+      </div>
+    </div>
+    <div class="editorial-grid">
+      <div class="article-list">
+        {articles.map(({ id, data }) => (
+          <article class="story">
+            <a class="story-link" href={`/articles/${id}/`}>
+              <div class="story-image"><img src={data.image} alt="" width="720" height="480" /></div>
+              <div class="story-body">
+                <div class="story-meta"><span>{data.topic}</span><span class="reading-time">{data.minutes}分で読める</span></div>
+                <h3>{data.title}</h3>
+                <p>{data.summary}</p>
+                <span class="round-arrow" aria-hidden="true">↗</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <aside class="request-card">
+        <p class="eyebrow">EXPERIMENT REQUEST</p>
+        <h2>それ、実験で<br />確かめてみる？</h2>
+        <p>仕事でAIを使うときの素朴な疑問を募集しています。</p>
+        <a href="/request/">実験リクエストを送る <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+</Base>
