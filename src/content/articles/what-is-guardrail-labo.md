@@ -2,6 +2,7 @@
 title: "AIが書いたコード、誰が「通ってよし」を出す？"
 summary: "AIに仕事を頼む前から、最後に人がOKを出すまで。Guardrail Laboが研究する、AIと開発チームの分担を見にいきます。後半はエンジニア向けの技術編です。"
 date: 2026-12-11
+seriesOrder: 1
 topic: "Guardrail Labo入門"
 minutes: 4
 techMinutes: 3

@@ -1,12 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getArticlesInReadingOrder } from '../../lib/articles';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 
-// 連載の時系列が分かるよう古い順に並べる
-const articles = (await getCollection('articles')).sort(
-  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
-);
+const articles = await getArticlesInReadingOrder();
 ---
 <Base title="記事一覧 | Guardrail Labo Media" description="Guardrail Labo の実験と検証を、3〜5分で読める記事の一覧です。">
   <div class="wrap page">

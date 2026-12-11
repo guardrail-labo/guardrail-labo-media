@@ -1,12 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getArticlesInReadingOrder } from '../lib/articles';
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 
-// 時系列を意識して古い順（連載の順序）に並べる
-const articles = (await getCollection('articles')).sort(
-  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
-);
+const articles = await getArticlesInReadingOrder();
 ---
 <Base>
   <div class="wrap">
