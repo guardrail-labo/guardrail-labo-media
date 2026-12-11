@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+// 連載の時系列が分かるよう古い順に並べる
+const articles = (await getCollection('articles')).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+);
+---
+<Base title="記事一覧 | Guardrail Labo Media" description="Guardrail Labo の実験と検証を、3〜5分で読める記事の一覧です。">
+  <div class="wrap page">
+    <header class="page-head">
+      <p class="eyebrow">Articles</p>
+      <h1>記事一覧</h1>
+      <p>実験と検証の記録を、順序よく読めるように並べています。前半は非エンジニア向けに3〜5分、後半はエンジニア向けの技術編です。</p>
+    </header>
+    <div class="section-head">
+      <h2>全{articles.length}本</h2>
+    </div>
+    <div class="article-grid">
+      {articles.map(({ id, data }) => <ArticleCard id={id} data={data} />)}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+---
+<Base
+  title="AI研修相談 | Guardrail Labo Media"
+  description="「今週面倒くさかった仕事なんですか？」から始める、1on1形式のAI研修・伴走支援。月2回の1on1、1人あたり月10万円、毎月更新でいつでもやめられます。"
+>
+  <div class="wrap page">
+    <div class="reading">
+      <header class="page-head">
+        <p class="eyebrow">AI Training</p>
+        <h1>「今週、面倒くさかった仕事なんですか？」</h1>
+        <p>AI研修というと、「AIで何ができるか」の講義から始まることが多いと思います。私たちがやっているのは逆で、まずあなたの今週の仕事を聞くところから始めます。面倒くさかった仕事をその場で一緒にAIで解決していく、1on1形式の研修・伴走支援です。</p>
+      </header>
+
+      <dl class="facts">
+        <div class="fact">
+          <dt>形式</dt>
+          <dd>1on1<small>企業から2〜3名の方を対象に、一人ひとりと向き合います</small></dd>
+        </div>
+        <div class="fact">
+          <dt>頻度</dt>
+          <dd>月2回の1on1<small>毎月更新なので、いつでもやめられます</small></dd>
+        </div>
+        <div class="fact">
+          <dt>料金</dt>
+          <dd>1人あたり月10万円<small>まずは相談から。合わなければ無理に続ける必要はありません</small></dd>
+        </div>
+      </dl>
+
+      <h2>進め方</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>今週の「面倒くさかった仕事」を聞く</h3>
+            <p>ツールの機能紹介から入りません。資料作り、調べもの、文章のたたき台、データの整理——実際に時間を取られた仕事を教えてください。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>その場で一緒にAIで解決する</h3>
+            <p>聞いた仕事を、その場で一緒にAIを使って片づけていきます。「できるらしい」ではなく、自分の仕事が実際に軽くなる体験を持ち帰ってもらいます。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>開発が必要なものは持ち帰って対応</h3>
+            <p>MCPサーバーの構築など、その場で終わらない開発が必要な場合は、こちらで持ち帰って対応します。次回の1on1で、使える形でお渡しします。</p>
+          </div>
+        </li>
+      </ol>
+
+      <p>AIツールを一番知っている人になるための研修ではありません。現場の人が、自分の仕事でAIを使えるようになる過程を一緒に設計し、伴走する研修です。</p>
+
+      <div class="form-shell">
+        <h2 style="margin-top:2.5rem">AI研修の相談</h2>
+        <InquiryForm
+          kind="training"
+          label="相談したいこと"
+          hint="10〜1000文字でご記入ください。対象人数や、今困っている仕事の様子など、分かる範囲で大丈夫です。本文に個人情報や社外秘の内容を含めないでください。"
+          placeholder="例　営業資料の作成に毎週半日かかっています。2名でAI研修を相談したいです。"
+        />
+      </div>
+    </div>
+  </div>
+</Base>

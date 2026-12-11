@@ -1,0 +1,18 @@
+---
+const { id, data } = Astro.props;
+const date = data.date.toISOString().slice(0, 10);
+---
+<article class="card">
+  <a href={`/articles/${id}/`} class="card-link">
+    <div class="card-meta">
+      <span class="topic">{data.topic}</span>
+      <time datetime={date}>{date.replaceAll('-', '.')}</time>
+    </div>
+    <h3>{data.title}</h3>
+    <p>{data.summary}</p>
+    <div class="card-foot">
+      <span>前半 {data.minutes}分{data.techMinutes ? ` ＋ 技術編 ${data.techMinutes}分` : ''}</span>
+      <span aria-hidden="true">→</span>
+    </div>
+  </a>
+</article>

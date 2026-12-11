@@ -15,14 +15,14 @@ const { Content } = await render(entry);
 const date = data.date.toISOString().slice(0, 10);
 ---
 <Base title={`${data.title} | Guardrail Labo Media`} description={data.summary}>
-  <div class="wrap section-layout">
-    <a class="back-link" href="/#articles">← 記事一覧</a>
-    <article class="reading-column">
+  <div class="wrap page">
+    <article class="reading">
+      <a class="back-link" href="/articles/">← 記事一覧</a>
       <header class="article-header">
-        <div class="story-meta">
+        <div class="card-meta">
           <span class="topic">{data.topic}</span>
           <time datetime={date}>{date.replaceAll('-', '.')}</time>
-          <span>読了 {data.minutes}分</span>
+          <span>前半 {data.minutes}分{data.techMinutes ? ` ＋ 技術編 ${data.techMinutes}分` : ''}</span>
         </div>
         <h1>{data.title}</h1>
         <p>{data.summary}</p>
@@ -32,7 +32,10 @@ const date = data.date.toISOString().slice(0, 10);
         <h2>実験の原典</h2>
         <a href={data.report}>Guardrail Lab 技術レポート <span aria-hidden="true">↗</span></a>
       </aside>
-      <a class="back-link" href="/#articles">← 記事一覧</a>
+      <div class="page-actions">
+        <a class="action" href="/articles/">← 記事一覧</a>
+        <a class="action" href="/request/">実験リクエストを送る</a>
+      </div>
     </article>
   </div>
 </Base>
