@@ -23,7 +23,7 @@ body {
 main { flex: 1; }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
-button, textarea { font: inherit; }
+button, input, textarea { font: inherit; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .wrap { width: min(1240px, 88%); margin-inline: auto; }
 .skip-link { position: absolute; top: 0; left: 1rem; z-index: 1; padding: .5rem 1rem; background: white; transform: translateY(-120%); }
@@ -118,8 +118,9 @@ button, textarea { font: inherit; }
 .source a { font-size: .95rem; }
 .request-shell form { margin-top: 2.25rem; }
 .request-shell label { font-weight: 650; }
-#request-hint { margin: .35rem 0 .8rem; color: var(--muted); font-size: .85rem; }
-textarea { display: block; width: 100%; padding: .9rem 1rem; border: 1px solid #9aa3af; border-radius: 0; background: white; color: var(--ink); resize: vertical; }
+.field-hint { margin: .35rem 0 .8rem; color: var(--muted); font-size: .85rem; }
+.request-shell input, .request-shell textarea { display: block; width: 100%; padding: .9rem 1rem; border: 1px solid #9aa3af; border-radius: 0; background: white; color: var(--ink); }
+.request-shell textarea { resize: vertical; margin-bottom: 1.35rem; }
 textarea::placeholder { color: #687483; }
 .form-actions { margin-top: 1rem; }
 .form-status:not(:empty) { margin-top: .8rem; }

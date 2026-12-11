@@ -1,20 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="実験リクエスト | Guardrail Labo Media">
+<Base title="実験リクエスト・相談 | Guardrail Labo Media">
   <section class="wrap section-layout">
     <a class="back-link" href="/#articles">← 記事一覧</a>
     <div class="reading-column request-shell">
       <div class="intro">
-        <h1>実験リクエスト</h1>
-        <p>仕事でAIを使うとき、確かめてみたいことはありますか？</p>
+        <h1>実験リクエスト・相談</h1>
+        <p>仕事でAIを使うとき、試してみたいことや困っていることを教えてください。</p>
       </div>
       <form method="post" action="/api/requests">
-        <label for="question">実験してほしいこと</label>
-        <p id="request-hint">メールアドレスは不要です。個人情報や社外秘の内容は入力しないでください。</p>
+        <label for="question">実験してほしいこと・相談したいこと（必須）</label>
+        <p id="request-hint" class="field-hint">10〜1000文字でご記入ください。本文に個人情報や社外秘の内容を含めないでください。</p>
         <textarea id="question" name="question" rows="7" minlength="10" maxlength="1000" required aria-describedby="request-hint" placeholder="例　同じ指示でも、資料を渡す順番を変えると答えは変わる？"></textarea>
+        <label for="email">返信用メールアドレス（必須）</label>
+        <p id="email-hint" class="field-hint">お寄せいただいた内容について、ご連絡する際に使います。</p>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint" />
         <div class="form-actions">
-          <button type="submit" class="action primary">リクエストを送る</button>
+          <button type="submit" class="action primary">送信する</button>
           <p class="form-status" role="status"></p>
         </div>
       </form>
@@ -36,7 +39,10 @@ import Base from '../layouts/Base.astro';
       try {
         const response = await fetch(form.action, {
           method: 'POST',
-          body: new URLSearchParams({ question: String(formData.get('question') ?? '') }),
+          body: new URLSearchParams({
+            question: String(formData.get('question') ?? ''),
+            email: String(formData.get('email') ?? ''),
+          }),
           headers: { Accept: 'application/json' },
         });
         const result = await response.json();
