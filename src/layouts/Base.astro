@@ -3,10 +3,9 @@ import Brand from '../components/Brand.astro';
 import '../styles/global.css';
 
 const {
-  title = 'GUARDRAIL LABO MEDIA｜AI、ためしてみた。',
-  description = 'AIの実験結果を、仕事のヒントに。Guardrail Labの検証を3〜5分で読める日本語メディア。',
+  title = 'AIと仕事の実験ノート | Guardrail Labo Media',
+  description = '仕事で使うAIについて、Guardrail Labo の実験と検証を3〜5分で読める記事にまとめています。',
 } = Astro.props;
-const researchUrl = 'https://guardrail-labo.github.io/guardrail-lab-site/';
 ---
 <!doctype html>
 <html lang="ja">
@@ -23,21 +22,16 @@ const researchUrl = 'https://guardrail-labo.github.io/guardrail-lab-site/';
       <div class="wrap header-inner">
         <Brand />
         <nav aria-label="メインメニュー">
-          <a href="/#articles">記事を読む</a>
-          <a href={researchUrl} class="research-nav">研究サイト <span aria-hidden="true">↗</span></a>
-          <a href="/request/" class="nav-button">実験リクエスト <span aria-hidden="true">↗</span></a>
+          <a href="/#articles">記事一覧</a>
+          <a href="/request/">実験リクエスト</a>
         </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <Brand />
-        <nav aria-label="フッターメニュー">
-          <a href="/#articles">記事一覧</a>
-          <a href="/request/">実験リクエスト</a>
-          <a href={researchUrl}>Guardrail Lab 研究サイト <span aria-hidden="true">↗</span></a>
-        </nav>
+        <span lang="en">Guardrail Labo Media</span>
+        <a href="https://guardrail-labo.github.io/guardrail-lab-site/">Guardrail Lab 研究サイト <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
   </body>

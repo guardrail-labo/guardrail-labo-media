@@ -9,8 +9,6 @@ const articles = defineCollection({
     date: z.coerce.date(),
     topic: z.string(),
     minutes: z.number().int().positive(),
-    image: z.string(),
-    imageAlt: z.string(),
     report: z.string().url(),
   }),
 });

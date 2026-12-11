@@ -7,46 +7,41 @@ const articles = (await getCollection('articles')).sort(
 );
 ---
 <Base>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-panel">
-      <div class="hero-copy">
-        <p class="hero-kicker"><span></span> GUARDRAIL LABO MEDIA</p>
-        <h1 id="hero-title">AI、ためして<br class="hero-break" />みた<span>。</span></h1>
-        <p class="hero-description">AIって、仕事でどこまで頼れる？<br />実験してわかった意外なことを、3〜5分で。</p>
-        <a class="hero-link" href="#articles">実験をのぞく <span aria-hidden="true">↓</span></a>
-      </div>
-      <img class="hero-image" src="/images/hero.webp" alt="" fetchpriority="high" />
-    </div>
-  </section>
-  <section id="articles" class="wrap articles-section" aria-labelledby="articles-title">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">ARTICLES</p>
+  <section class="wrap section-layout" aria-labelledby="research-title">
+    <p class="section-label">リサーチ</p>
+    <div>
+      <header class="intro">
+        <h1 id="research-title">AIと仕事の実験ノート</h1>
+        <p>仕事で使うAIに、何を任せ、どこを人が確かめるか。<br class="desktop-break" />Guardrail Labo の実験と検証を、3〜5分で読める記事にまとめています。</p>
+      </header>
+      <section id="articles" class="collection" aria-labelledby="articles-title">
         <h2 id="articles-title">新着記事</h2>
+        <div class="article-list">
+          {articles.map(({ id, data }) => {
+            const date = data.date.toISOString().slice(0, 10);
+            return (
+              <article class="story">
+                <a href={`/articles/${id}/`} class="story-link">
+                  <div class="story-meta">
+                    <span class="topic">{data.topic}</span>
+                    <time datetime={date}>{date.replaceAll('-', '.')}</time>
+                  </div>
+                  <h3>{data.title}</h3>
+                  <p>{data.summary}</p>
+                  <div class="story-foot">
+                    <span>読了 {data.minutes}分</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <div class="page-actions">
+        <a class="action primary" href="/request/">実験をリクエストする</a>
+        <a class="action" href="https://guardrail-labo.github.io/guardrail-lab-site/">研究サイトを見る <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-    <div class="editorial-grid">
-      <div class="article-list">
-        {articles.map(({ id, data }) => (
-          <article class="story">
-            <a class="story-link" href={`/articles/${id}/`}>
-              <div class="story-image"><img src={data.image} alt="" width="720" height="480" /></div>
-              <div class="story-body">
-                <div class="story-meta"><span>{data.topic}</span><span class="reading-time">{data.minutes}分で読める</span></div>
-                <h3>{data.title}</h3>
-                <p>{data.summary}</p>
-                <span class="round-arrow" aria-hidden="true">↗</span>
-              </div>
-            </a>
-          </article>
-        ))}
-      </div>
-      <aside class="request-card">
-        <p class="eyebrow">EXPERIMENT REQUEST</p>
-        <h2>それ、実験で<br />確かめてみる？</h2>
-        <p>仕事でAIを使うときの素朴な疑問を募集しています。</p>
-        <a href="/request/">実験リクエストを送る <span aria-hidden="true">↗</span></a>
-      </aside>
     </div>
   </section>
 </Base>

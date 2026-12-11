@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="実験リクエスト | GUARDRAIL LABO MEDIA">
-  <section class="wrap request-page">
-    <a class="back-link" href="/">← トップへ</a>
-    <div class="request-shell">
-      <div>
-        <p class="eyebrow">EXPERIMENT REQUEST</p>
+<Base title="実験リクエスト | Guardrail Labo Media">
+  <section class="wrap section-layout">
+    <a class="back-link" href="/#articles">← 記事一覧</a>
+    <div class="reading-column request-shell">
+      <div class="intro">
         <h1>実験リクエスト</h1>
         <p>仕事でAIを使うとき、確かめてみたいことはありますか？</p>
       </div>
@@ -15,7 +14,7 @@ import Base from '../layouts/Base.astro';
         <p id="request-hint">メールアドレスは不要です。個人情報や社外秘の内容は入力しないでください。</p>
         <textarea id="question" name="question" rows="7" minlength="10" maxlength="1000" required aria-describedby="request-hint" placeholder="例　同じ指示でも、資料を渡す順番を変えると答えは変わる？"></textarea>
         <div class="form-actions">
-          <button type="submit">リクエストを送る <span aria-hidden="true">↗</span></button>
+          <button type="submit" class="action primary">リクエストを送る</button>
           <p class="form-status" role="status"></p>
         </div>
       </form>

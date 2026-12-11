@@ -4,8 +4,6 @@ summary: "AIに仕事を頼む前から、最後に人がOKを出すまで。Gua
 date: 2026-12-11
 topic: "Guardrail Labo入門"
 minutes: 4
-image: "/images/guardrail-labo.webp"
-imageAlt: "書類の束に重ねたオレンジ色の虫眼鏡"
 report: "https://guardrail-labo.github.io/guardrail-lab-site/report.html"
 ---
 
