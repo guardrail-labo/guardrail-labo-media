@@ -7,6 +7,7 @@ const articles = defineCollection({
     title: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
+    seriesOrder: z.number().int().positive().optional(),
     topic: z.string(),
     minutes: z.number().int().positive(),
     techMinutes: z.number().int().positive().optional(),

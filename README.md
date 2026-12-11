@@ -1,6 +1,6 @@
 # GUARDRAIL LABO MEDIA
 
-Guardrail Labo の実験・検証を、仕事でAIを使う人に向けた日本語の読み物として届けるメディアです。記事は `src/content/articles/` の Markdown が原稿です。Codex、Claude、Muse などで追記する際も同じ形式を使います。執筆手順は [AGENTS.md](AGENTS.md) にあります。
+Guardrail Labo の実験・検証を、仕事でAIを使う人に向けた日本語の読み物として届けるメディアです。記事は `src/content/articles/` の Markdown が原稿です。Codex、Claude、Muse などで追記する際も同じ形式を使います。執筆手順は [AGENTS.md](AGENTS.md) にあります。次に扱う研究の問い、根拠となる公開資料、記事の状態は [連載の編集計画](docs/editorial-timeline.md) で確認できます。
 
 ## ページ構成
 
