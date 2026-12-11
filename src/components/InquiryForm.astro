@@ -1,0 +1,75 @@
+---
+const {
+  kind,
+  label,
+  hint,
+  placeholder,
+} = Astro.props;
+---
+<form class="inquiry" method="post" action="/api/requests" data-inquiry-form>
+  <input type="hidden" name="kind" value={kind} />
+  <div class="honeypot" aria-hidden="true">
+    <label for={`website-${kind}`}>ウェブサイト</label>
+    <input id={`website-${kind}`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <label for={`question-${kind}`}>{label}（必須）</label>
+  <p id={`hint-${kind}`} class="field-hint">{hint}</p>
+  <textarea
+    id={`question-${kind}`}
+    name="question"
+    rows="7"
+    minlength="10"
+    maxlength="1000"
+    required
+    aria-describedby={`hint-${kind}`}
+    placeholder={placeholder}
+  ></textarea>
+  <label for={`email-${kind}`}>返信用メールアドレス（必須）</label>
+  <p id={`email-hint-${kind}`} class="field-hint">お寄せいただいた内容について、ご連絡する際に使います。</p>
+  <input
+    id={`email-${kind}`}
+    name="email"
+    type="email"
+    autocomplete="email"
+    maxlength="254"
+    required
+    aria-describedby={`email-hint-${kind}`}
+  />
+  <div class="form-actions">
+    <button type="submit" class="action primary">送信する</button>
+    <p class="form-status" role="status"></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !button) return;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      button.disabled = true;
+      status.textContent = '送信中…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new URLSearchParams({
+            kind: String(formData.get('kind') ?? ''),
+            question: String(formData.get('question') ?? ''),
+            email: String(formData.get('email') ?? ''),
+            website: String(formData.get('website') ?? ''),
+          }),
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+        status.textContent = result.message;
+        if (response.ok) form.reset();
+      } catch {
+        status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

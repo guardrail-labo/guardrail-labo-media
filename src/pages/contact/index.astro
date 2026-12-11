@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+---
+<Base title="お問い合わせ | Guardrail Labo Media" description="記事への感想、取材・登壇のご相談など、一般的なお問い合わせを受け付けています。">
+  <div class="wrap page">
+    <div class="form-shell">
+      <header class="page-head">
+        <p class="eyebrow">Contact</p>
+        <h1>お問い合わせ</h1>
+        <p>記事への感想、取材・登壇のご相談、その他のお問い合わせはこちらからどうぞ。AI研修の相談は<a href="/training/">AI研修相談ページ</a>、実験のリクエストは<a href="/request/">実験リクエストページ</a>からお願いします。</p>
+      </header>
+      <InquiryForm
+        kind="contact"
+        label="お問い合わせ内容"
+        hint="10〜1000文字でご記入ください。本文に個人情報や社外秘の内容を含めないでください。"
+        placeholder="例　記事を読んで、自社でも同じ確認の仕組みを試してみたいと思いました。"
+      />
+    </div>
+  </div>
+</Base>

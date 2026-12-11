@@ -1,47 +1,52 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 
+// 時系列を意識して古い順（連載の順序）に並べる
 const articles = (await getCollection('articles')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
 );
 ---
 <Base>
-  <section class="wrap section-layout" aria-labelledby="research-title">
-    <p class="section-label">リサーチ</p>
-    <div>
-      <header class="intro">
-        <h1 id="research-title">AIと仕事の実験ノート</h1>
-        <p>仕事で使うAIに、何を任せ、どこを人が確かめるか。<br class="desktop-break" />Guardrail Labo の実験と検証を、3〜5分で読める記事にまとめています。</p>
-      </header>
-      <section id="articles" class="collection" aria-labelledby="articles-title">
-        <h2 id="articles-title">新着記事</h2>
-        <div class="article-list">
-          {articles.map(({ id, data }) => {
-            const date = data.date.toISOString().slice(0, 10);
-            return (
-              <article class="story">
-                <a href={`/articles/${id}/`} class="story-link">
-                  <div class="story-meta">
-                    <span class="topic">{data.topic}</span>
-                    <time datetime={date}>{date.replaceAll('-', '.')}</time>
-                  </div>
-                  <h3>{data.title}</h3>
-                  <p>{data.summary}</p>
-                  <div class="story-foot">
-                    <span>読了 {data.minutes}分</span>
-                    <span aria-hidden="true">→</span>
-                  </div>
-                </a>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <div class="page-actions">
-        <a class="action primary" href="/request/">実験リクエスト・相談</a>
-        <a class="action" href="https://guardrail-labo.github.io/guardrail-lab-site/">研究サイトを見る <span aria-hidden="true">↗</span></a>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Guardrail Labo Media</p>
+      <h1>AIと仕事の実験ノート</h1>
+      <p>仕事で使うAIに、何を任せ、どこを人が確かめるか。Guardrail Labo の実験と検証を、まず3〜5分で読める形にまとめています。もっと知りたい人向けに、記事の後半には技術編もつけています。</p>
+    </header>
+
+    <section aria-labelledby="articles-title">
+      <div class="section-head">
+        <h2 id="articles-title">記事一覧</h2>
+        <a href="/articles/">すべて見る →</a>
       </div>
-    </div>
-  </section>
+      <div class="article-grid">
+        {articles.map(({ id, data }) => <ArticleCard id={id} data={data} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="entries-title">
+      <div class="section-head">
+        <h2 id="entries-title">相談・リクエスト</h2>
+      </div>
+      <div class="entry-grid">
+        <a class="entry" href="/training/">
+          <h3>AI研修相談</h3>
+          <p>「今週面倒くさかった仕事」から始める、1on1形式のAI研修・伴走支援のご相談。</p>
+          <span>詳しく見る →</span>
+        </a>
+        <a class="entry" href="/request/">
+          <h3>実験リクエスト</h3>
+          <p>「こんなことを実験してほしい」「これ、検証できない？」というリクエストはこちら。</p>
+          <span>リクエストする →</span>
+        </a>
+        <a class="entry" href="/contact/">
+          <h3>お問い合わせ</h3>
+          <p>記事への感想、取材・登壇のご相談など、一般的なお問い合わせはこちら。</p>
+          <span>問い合わせる →</span>
+        </a>
+      </div>
+    </section>
+  </div>
 </Base>
