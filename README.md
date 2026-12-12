@@ -1,6 +1,6 @@
 # GUARDRAIL LABO MEDIA
 
-Guardrail labo の研究を、仕事でAIを使う人に届け、企業からの相談や問い合わせにつなげるメディアです。1本の記事で一つの問いを扱い、前半は非エンジニア向けの読み物、後半はエンジニア向けの技術解説にします。研究・成果報告・メディアの役割は[プロジェクトの全体方針](https://github.com/guardrail-labo/guardrail-lab-site/blob/main/README.md#プロジェクトの全体方針)で確認できます。
+Guardrail Labo の研究を、仕事でAIを使う人に届け、企業からの相談や問い合わせにつなげるメディアです。1本の記事で一つの問いを扱い、前半は非エンジニア向けの読み物、後半はエンジニア向けの技術解説にします。研究・成果報告・メディアの役割は[プロジェクトの全体方針](https://github.com/guardrail-labo/guardrail-lab-site/blob/main/README.md#プロジェクトの全体方針)で確認できます。
 
 記事は `src/content/articles/` の Markdown が原稿です。Codex、Claude、Muse などで追記する際も同じ形式を使います。執筆手順は [AGENTS.md](AGENTS.md) にあります。次に扱う研究の問い、根拠となる公開資料、記事の状態は [連載の編集計画](docs/editorial-timeline.md) で確認できます。
 
