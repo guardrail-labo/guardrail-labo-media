@@ -20,12 +20,20 @@ const date = data.date.toISOString().slice(0, 10);
       <a class="back-link" href="/articles/">← 記事一覧</a>
       <header class="article-header">
         <div class="card-meta">
+          <a class="category" href={`/articles/?category=${encodeURIComponent(data.category)}`}>{data.category}</a>
           <span class="topic">{data.topic}</span>
           <time datetime={date}>{date.replaceAll('-', '.')}</time>
           <span>前半 {data.minutes}分{data.techMinutes ? ` ＋ 技術編 ${data.techMinutes}分` : ''}</span>
         </div>
         <h1>{data.title}</h1>
         <p>{data.summary}</p>
+        {(data.tags ?? []).length > 0 && (
+          <div class="tag-list" aria-label="タグ">
+            {data.tags.map((tag) => (
+              <a class="tag" href={`/articles/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+            ))}
+          </div>
+        )}
       </header>
       <div class="prose"><Content /></div>
       <aside class="source">

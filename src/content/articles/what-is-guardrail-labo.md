@@ -4,6 +4,8 @@ summary: "AIに仕事を頼む前から、最後に人がOKを出すまで。Gua
 date: 2026-12-11
 seriesOrder: 1
 topic: "Guardrail Labo入門"
+category: "作ったもの"
+tags: ["五層ガードレール", "入門"]
 minutes: 4
 techMinutes: 3
 report: "https://guardrail-labo.github.io/guardrail-lab-site/report.html"

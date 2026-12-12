@@ -1,22 +1,135 @@
 ---
 import { getArticlesInReadingOrder } from '../../lib/articles';
+import { CATEGORIES } from '../../lib/categories';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 
 const articles = await getArticlesInReadingOrder();
+const categoryCounts = new Map(
+  CATEGORIES.map((category) => [
+    category,
+    articles.filter(({ data }) => data.category === category).length,
+  ]),
+);
+const allTags = [...new Set(articles.flatMap(({ data }) => data.tags ?? []))].sort((a, b) =>
+  a.localeCompare(b, 'ja'),
+);
 ---
 <Base title="記事一覧 | Guardrail Labo Media" description="Guardrail Labo の実験と検証を、3〜5分で読める記事の一覧です。">
   <div class="wrap page">
     <header class="page-head">
       <p class="eyebrow">Articles</p>
       <h1>記事一覧</h1>
-      <p>実験と検証の記録を、順序よく読めるように並べています。前半は非エンジニア向けに3〜5分、後半はエンジニア向けの技術編です。</p>
+      <p>実験と検証の記録を、順序よく読めるように並べています。前半は非エンジニア向けに3〜5分、後半はエンジニア向けの技術編です。カテゴリとタグで絞り込めます。</p>
     </header>
-    <div class="section-head">
-      <h2>全{articles.length}本</h2>
+
+    <div class="filter-bar" aria-label="カテゴリで絞り込む">
+      <button type="button" class="filter-btn" data-filter-category="" aria-pressed="true">
+        すべて <span class="filter-count">{articles.length}</span>
+      </button>
+      {CATEGORIES.map((category) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter-category={category}
+          aria-pressed="false"
+          disabled={categoryCounts.get(category) === 0}
+        >
+          {category} <span class="filter-count">{categoryCounts.get(category)}</span>
+        </button>
+      ))}
     </div>
-    <div class="article-grid">
+
+    {allTags.length > 0 && (
+      <div class="filter-bar filter-bar-tags" aria-label="タグで絞り込む">
+        <button type="button" class="filter-btn filter-btn-tag" data-filter-tag="" aria-pressed="true">
+          タグすべて
+        </button>
+        {allTags.map((tag) => (
+          <button type="button" class="filter-btn filter-btn-tag" data-filter-tag={tag} aria-pressed="false">
+            #{tag}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="section-head">
+      <h2 id="article-count">全{articles.length}本</h2>
+    </div>
+    <div class="article-grid" id="article-grid">
       {articles.map(({ id, data }) => <ArticleCard id={id} data={data} />)}
     </div>
+    <p class="empty-message" id="empty-message" hidden>条件に合う記事はまだありません。</p>
   </div>
+
+  <script>
+    const categoryButtons = [...document.querySelectorAll('[data-filter-category]')];
+    const tagButtons = [...document.querySelectorAll('[data-filter-tag]')];
+    const cards = [...document.querySelectorAll('#article-grid .card')];
+    const countLabel = document.getElementById('article-count');
+    const emptyMessage = document.getElementById('empty-message');
+
+    const params = new URLSearchParams(location.search);
+    let activeCategory = params.get('category') ?? '';
+    let activeTag = params.get('tag') ?? '';
+    if (!categoryButtons.some((button) => button.dataset.filterCategory === activeCategory)) {
+      activeCategory = '';
+    }
+    if (!tagButtons.some((button) => button.dataset.filterTag === activeTag)) {
+      activeTag = '';
+    }
+
+    function cardTags(card) {
+      try {
+        return JSON.parse(card.dataset.tags ?? '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function applyFilter() {
+      let visible = 0;
+      for (const card of cards) {
+        const matches =
+          (!activeCategory || card.dataset.category === activeCategory) &&
+          (!activeTag || cardTags(card).includes(activeTag));
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      for (const button of categoryButtons) {
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.filterCategory === activeCategory),
+        );
+      }
+      for (const button of tagButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filterTag === activeTag));
+      }
+      if (countLabel) {
+        countLabel.textContent =
+          activeCategory || activeTag ? `${visible}本` : `全${cards.length}本`;
+      }
+      if (emptyMessage) emptyMessage.hidden = visible !== 0;
+
+      const next = new URLSearchParams();
+      if (activeCategory) next.set('category', activeCategory);
+      if (activeTag) next.set('tag', activeTag);
+      const query = next.toString();
+      history.replaceState(null, '', query ? `${location.pathname}?${query}` : location.pathname);
+    }
+
+    for (const button of categoryButtons) {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.filterCategory ?? '';
+        applyFilter();
+      });
+    }
+    for (const button of tagButtons) {
+      button.addEventListener('click', () => {
+        activeTag = button.dataset.filterTag ?? '';
+        applyFilter();
+      });
+    }
+    applyFilter();
+  </script>
 </Base>

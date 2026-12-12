@@ -1,15 +1,22 @@
 ---
 const { id, data } = Astro.props;
 const date = data.date.toISOString().slice(0, 10);
+const tags = data.tags ?? [];
 ---
-<article class="card">
+<article class="card" data-category={data.category} data-tags={JSON.stringify(tags)}>
   <a href={`/articles/${id}/`} class="card-link">
     <div class="card-meta">
+      <span class="category">{data.category}</span>
       <span class="topic">{data.topic}</span>
       <time datetime={date}>{date.replaceAll('-', '.')}</time>
     </div>
     <h3>{data.title}</h3>
     <p>{data.summary}</p>
+    {tags.length > 0 && (
+      <div class="tag-list" aria-label="タグ">
+        {tags.map((tag) => <span class="tag">#{tag}</span>)}
+      </div>
+    )}
     <div class="card-foot">
       <span>前半 {data.minutes}分{data.techMinutes ? ` ＋ 技術編 ${data.techMinutes}分` : ''}</span>
       <span aria-hidden="true">→</span>
